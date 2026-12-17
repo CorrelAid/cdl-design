@@ -63,6 +63,48 @@ Then import the generated file in your CSS:
 @import './gen_tokens.css';
 ```
 
+### Token groups
+
+Colours, layout values, shadows and type sizes come from the Figma file **"CDL 2026"** (page "🎨 Styleguide 2026"). Each token's `$description` names the Figma style it was taken from.
+
+There are two spacing scales and two radius scales. Use the Figma ones for page layout and the generic ones for small UI details:
+
+| Use for | Group | CSS variables | Values |
+|---|---|---|---|
+| Page layout (Figma) | `corner-radius` | `--corner-radius-s/m/l` | 8 / 16 / 24px |
+| | `padding` | `--padding-xs/s/m/l` | 16 / 20 / 24 / 30px |
+| | `gap` | `--gap-grid` | 30px |
+| | `section-spacing` | `--section-spacing-xs/s/m/l/xl` | 30 / 40 / 60 / 80 / 100px |
+| UI details (forms, tables, docs) | `spacing` | `--spacing-2xs` … `--spacing-4xl` | 4 – 96px |
+| | `radius` | `--radius-sm` … `--radius-2xl`, `--radius-full` | 2 – 16px, pill |
+
+- **Corner radius:** buttons and inner elements use `s`, teaser cards `m`, large banners `l`. A nested element uses one step smaller than its container.
+- **Padding** is space inside an element, **gap** is between elements in a grid, **section spacing** is between page sections.
+
+Colours:
+
+| Group | CSS variables | Notes |
+|---|---|---|
+| Brand | `--color-primary` (blue), `--color-secondary` (purple), `--color-tertiary` (green), `--color-white` | |
+| Text | `--color-text-primary` (purple), `--color-text-body` (`#2e2e2e`), `--color-text-secondary` (white) | |
+| Backgrounds for long text | `--color-background-text-white/blue/green/yellow` | Always pair with `--color-text-primary` (all AAA) |
+| Extended palette | `--color-purple-dark/light/legacy`, `--color-blue-light`, `--color-green-light`, `--color-yellow-light`, `--color-deco-blue`, `--color-deco-green` | Mostly for illustrations and highlights |
+| Greys | `--color-grey-100/200/300/500/900` | |
+
+White text on `--color-primary-darker` (`#5b92f6`) only passes WCAG AA for large text (3.05:1). Use it for large buttons, not body text.
+
+Shadows: `--shadow-card-hover` (card hover state) and `--shadow-nav` (navigation bar).
+
+#### Syncing from Figma
+
+Styles in the CDL file are local (not published to a library) and the variables API needs an Enterprise plan, so the values are read through the REST API with a personal access token (scope `file_content:read`):
+
+1. `GET /v1/files/<key>` returns the whole file. Its top-level `styles` map lists every colour, text, effect and grid style.
+2. `GET /v1/files/<key>/nodes?ids=<style ids>` returns each style's values (`fills`, `style`, `effects`, `layoutGrids`).
+3. Variable-bound values (spacing, radius) are not named in the API response. Read them from `boundVariables` on nodes in the styleguide page, and match them to the labels on that page.
+
+Then update `src/lib/tokens/tokens.json` and run `npm run build`. Keep the token out of the repo.
+
 ### Tokens (raw JSON)
 
 If you need the raw token values in JS/TS:
