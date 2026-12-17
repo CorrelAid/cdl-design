@@ -4,13 +4,34 @@
 
 :root {
   --color-background-primary: #8bb8ff;
+  --color-background-text-blue: var(--color-blue-light);
+  --color-background-text-green: var(--color-green-light);
+  --color-background-text-white: var(--color-white);
+  --color-background-text-yellow: var(--color-yellow-light);
+  --color-blue-light: #e9effb;
+  --color-deco-blue: #6aa3fe;
+  --color-deco-green: #b4ca74;
+  --color-green-light: #deebba;
+  --color-grey-100: #f2f2f2;
+  --color-grey-200: #dedede;
+  --color-grey-300: #cccccc;
+  --color-grey-500: #969696;
+  --color-grey-900: #282828;
   --color-primary: #8bb8ff;
   --color-primary-darker: #5b92f6;
-  --color-secondary: #86184f;
+  --color-purple-dark: #6b1764;
+  --color-purple-legacy: #961c6b;
+  --color-purple-light: #c077a6;
+  --color-secondary: #86185f;
   --color-tertiary: #d4e5a2;
+  --color-text-body: #2e2e2e;
   --color-text-primary: #86185f;
   --color-text-secondary: #ffffff;
   --color-white: #ffffff;
+  --color-yellow-light: #f7f1ca;
+  --corner-radius-l: 1.5rem;
+  --corner-radius-m: 1rem;
+  --corner-radius-s: 0.5rem;
   --dimension-border-width: 1.5px;
   --dimension-content-max-width: 60rem;
   --dimension-content-prose-width: 70ch;
@@ -49,6 +70,7 @@
   --font-weight-medium: 500;
   --font-weight-normal: 400;
   --font-weight-semibold: 600;
+  --gap-grid: 1.875rem;
   --indent-blockquote: 1.5rem;
   --indent-content: 2rem;
   --indent-list: 1.5rem;
@@ -65,6 +87,10 @@
   --line-height-relaxed: 1.6;
   --line-height-snug: 1.25;
   --line-height-tight: 1.15;
+  --padding-l: 1.875rem;
+  --padding-m: 1.5rem;
+  --padding-s: 1.25rem;
+  --padding-xs: 1rem;
   --radius-2xl: 1rem;
   --radius-base: 0.25rem;
   --radius-full: 9999px;
@@ -72,6 +98,13 @@
   --radius-md: 0.375rem;
   --radius-sm: 0.125rem;
   --radius-xl: 0.75rem;
+  --section-spacing-l: 5rem;
+  --section-spacing-m: 3.75rem;
+  --section-spacing-s: 2.5rem;
+  --section-spacing-xl: 6.25rem;
+  --section-spacing-xs: 1.875rem;
+  --shadow-card-hover: 0 20px 20px 0 color(srgb 0.34901960784313724 0.3764705882352941 0.4235294117647059 / 0.25098039215686274);
+  --shadow-nav: 0 4px 30px 0 color(srgb 0.34901960784313724 0.3764705882352941 0.4235294117647059 / 0.2);
   --spacing-2xl: 3rem;
   --spacing-2xs: 0.25rem;
   --spacing-3xl: 4rem;
