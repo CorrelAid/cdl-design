@@ -57,7 +57,7 @@ body {
 
     font-family: var(--font-family-body);
     font-weight: var(--font-weight-normal);
-    line-height: var(--line-height-relaxed);
+    line-height: var(--line-height-normal);
     letter-spacing: var(--letter-spacing-normal);
 }
 
@@ -76,8 +76,8 @@ h1 {
     --max-size: var(--font-size-h1-max);
 
     font-weight: var(--font-weight-bold);
-    line-height: var(--line-height-tight);
-    letter-spacing: var(--letter-spacing-tighter);
+    line-height: var(--line-height-heading);
+    letter-spacing: var(--letter-spacing-tight);
     margin-bottom: var(--spacing-lg);
 }
 
@@ -87,7 +87,7 @@ h2 {
 
     font-weight: var(--font-weight-bold);
     line-height: var(--line-height-snug);
-    letter-spacing: var(--letter-spacing-tight);
+    letter-spacing: var(--letter-spacing-normal);
     margin-top: var(--spacing-2xl);
     margin-bottom: var(--spacing-lg);
 }
@@ -97,8 +97,8 @@ h3 {
     --max-size: var(--font-size-h3-max);
 
     font-weight: var(--font-weight-bold);
-    line-height: var(--line-height-snug);
-    letter-spacing: var(--letter-spacing-tight);
+    line-height: var(--line-height-heading-loose);
+    letter-spacing: var(--letter-spacing-normal);
     margin-top: var(--spacing-xl);
     margin-bottom: var(--spacing-base);
 }
@@ -107,19 +107,19 @@ h4 {
     --min-size: var(--font-size-h4-min);
     --max-size: var(--font-size-h4-max);
 
-    font-weight: var(--font-weight-semibold);
-    line-height: var(--line-height-snug);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-heading);
     letter-spacing: var(--letter-spacing-normal);
     margin-top: var(--spacing-lg);
     margin-bottom: var(--spacing-sm);
 }
 
 h5, h6 {
-    --min-size: var(--font-size-h4-min);
-    --max-size: var(--font-size-h4-max);
+    --min-size: var(--font-size-h5-min);
+    --max-size: var(--font-size-h5-max);
 
-    font-weight: var(--font-weight-semibold);
-    line-height: var(--line-height-snug);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-heading);
     letter-spacing: var(--letter-spacing-normal);
     margin-top: var(--spacing-lg);
     margin-bottom: var(--spacing-sm);
@@ -134,7 +134,7 @@ p {
     --min-size: var(--font-size-body-min);
     --max-size: var(--font-size-body-max);
 
-    line-height: var(--line-height-relaxed);
+    line-height: var(--line-height-normal);
     letter-spacing: var(--letter-spacing-normal);
     margin-bottom: var(--spacing-base);
     max-width: var(--dimension-content-prose-width);
@@ -233,7 +233,7 @@ small,
     --max-size: var(--font-size-label-max);
 
     font-family: var(--font-family-heading);
-    font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-bold); /* PP Fraktion Sans ships 300 and 700 only; 500 rendered as Light */
     line-height: var(--line-height-snug);
     letter-spacing: var(--letter-spacing-wider);
     text-transform: uppercase;

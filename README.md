@@ -85,6 +85,8 @@ For Inter, install `@fontsource-variable/inter` separately since it's available 
 
 ### Typography (fluid type system)
 
+Sizes and line heights follow the Figma styleguide ("CDL 2026"): mobile values at the `*-min` end, desktop values at `*-max`. PP Fraktion Sans ships only Light (300) and Bold (700), so other weights fall back to one of those.
+
 The package includes a fluid typography system that scales font sizes smoothly between a minimum and maximum viewport width. It uses CSS `clamp()` driven entirely by design tokens — no media queries needed.
 
 #### How it works
@@ -93,8 +95,8 @@ The `tokens.json` defines font sizes as **unitless min/max pairs** (in px):
 
 ```json
 "fontSize": {
-  "h1-min": { "$type": "number", "$value": 30 },
-  "h1-max": { "$type": "number", "$value": 40 }
+  "h1-min": { "$type": "number", "$value": 35 },
+  "h1-max": { "$type": "number", "$value": 55 }
 }
 ```
 
@@ -134,17 +136,18 @@ This gives you styled `h1`–`h6`, `p`, `ul`/`ol`/`li`, `blockquote`, `small`, `
 
 | Element / Class | Tokens used | Notes |
 |---|---|---|
-| `body` | `body-min`/`body-max` | Sets base font, line-height, letter-spacing |
-| `h1` | `h1-min`/`h1-max` | PP Fraktion Sans, bold, tight line-height |
-| `h2` | `h2-min`/`h2-max` | Bold, snug line-height |
-| `h3` | `h3-min`/`h3-max` | Bold, snug line-height |
-| `h4`, `h5`, `h6` | `h4-min`/`h4-max` | Semibold |
+| `body` | `body-min`/`body-max` | Inter, line-height 1.5 |
+| `h1` | `h1-min`/`h1-max` | PP Fraktion Sans, bold, line-height 1.2, letter-spacing −0.01em |
+| `h2` | `h2-min`/`h2-max` | Bold, line-height 1.25 |
+| `h3` | `h3-min`/`h3-max` | Bold, line-height 1.3 |
+| `h4` | `h4-min`/`h4-max` | Bold, line-height 1.2 |
+| `h5`, `h6` | `h5-min`/`h5-max` | Bold, line-height 1.2 |
 | `p` | `body-min`/`body-max` | Max-width: `--dimension-content-prose-width` |
 | `li` | `list-min`/`list-max` | Flex column layout with gap |
 | `blockquote` | `blockquote-min`/`blockquote-max` | Italic, left border |
 | `small`, `.text-small` | `small-min`/`small-max` | PP Fraktion Sans, light weight |
 | `.caption` | `caption-min`/`caption-max` | Wide letter-spacing |
-| `.label` | `label-min`/`label-max` | Uppercase, wider tracking |
+| `.label` | `label-min`/`label-max` | PP Fraktion Sans bold, uppercase, wider tracking |
 | `code`, `pre`, `.mono` | `mono-min`/`mono-max` | PP Fraktion Mono |
 
 #### Using fluid sizes in custom components
